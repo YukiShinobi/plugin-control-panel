@@ -56,3 +56,10 @@ Default dashboard: `http://localhost:8899`
 ---
 
 <div align="center"><sub>YukiShinobi // predictable server config beats late-night guesswork.</sub></div>
+
+
+## Scope and maintenance — October 2026
+
+A Minecraft operations interface experiment. Confirm authentication, input validation, target permissions and rollback procedures before connecting it to a public production server.
+
+These repositories document individual experiments or products. A README describes the codebase but is not a claim of independently verified production availability. For current flagship work see [Project Creation](https://github.com/YukiShinobi/project-creation), [Veyra](https://github.com/YukiShinobi/YukiShinobi-veyra), and [Simply Management](https://github.com/YukiShinobi/SIMPLYMANAGEMENT-WEBSITE).
