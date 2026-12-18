@@ -54,6 +54,18 @@ function page() {
     .card:hover { border-color: #84535a; box-shadow: inset 0 0 22px #fca5a510; }
   }
 }
+
+.card, code, h1 { overflow-wrap:anywhere; }
+.card strong { display:block; }
+.card p::before {
+  content:''; display:inline-block; margin-right:8px; border-radius:50%;
+  width:7px; height:7px; background:currentColor; vertical-align:middle;
+}
+@keyframes module-available { 50% { box-shadow:0 0 0 4px #4ade8025; } }
+@media (prefers-reduced-motion:no-preference) {
+  .card .on::before { animation:module-available .6s .35s ease-out; }
+  #ranks:not(:empty) { display:block; animation:panel-rise .4s .2s backwards; }
+}
 </style></head><body><main class="wrap"><span class="tag">SERVER CONTROL PLANE</span><h1 id="name">Loading…</h1><p>Quick visibility into the plugin stack and rank model before touching production config.</p><div id="grid" class="grid"></div><h2>Rank order</h2><code id="ranks"></code></main><script>fetch('/api/config').then(function(r){return r.json()}).then(function(c){document.getElementById('name').textContent=c.serverName;document.getElementById('ranks').textContent=c.ranks.join(' > ');document.getElementById('grid').innerHTML=Object.entries(c.modules).map(function(entry){var k=entry[0],v=entry[1];return '<div class="card"><strong>'+k+'</strong><p class="'+(v.enabled?'on':'off')+'">'+(v.enabled?'enabled':'disabled')+'</p><small>'+v.provider+'</small></div>'}).join('')})</script></body></html>`;
 }
 
